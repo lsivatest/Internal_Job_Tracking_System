@@ -60,6 +60,7 @@ include 'includes/header.php';
     <div><span>Requested by</span><strong><?= e($v['requester']) ?></strong></div>
     <div><span>Published</span><strong><?= e(fmt_date($v['published_at'])) ?></strong></div>
   </div>
+  <?php $va = $v; include 'includes/vacancy_actions.php'; ?>
 </section>
 
 <div class="grid-2">

@@ -54,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" required></div>
         <button class="btn" type="submit" style="width:100%">Sign in</button>
       </form>
+      <p>New here? <a href="signup.php">Create an account</a></p>
     </div>
   </section>
 </div>

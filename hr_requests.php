@@ -30,6 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         q_run("UPDATE vacancies SET status = ?, hr_comment = ?, reviewed_by = ?, published_at = CASE WHEN ? = 'Published' THEN NOW() ELSE published_at END WHERE id = ?",
             [$to, $comment !== '' ? $comment : $v['hr_comment'], $u['id'], $to, $id]);
         notify($v['requested_by'], 'Your request "' . $v['title'] . '" was ' . $rules[$act]['text'] . '.', 'my_requests.php');
+        if ($to === 'Published') { notify_all('New vacancy open: ' . $v['title'], 'vacancy_view.php?id=' . $id); }
         log_action('Vacancy ' . strtolower($to), $v['title'] . ' was ' . $rules[$act]['text']);
         flash('success', '"' . $v['title'] . '" was ' . $rules[$act]['text'] . '.');
     }
@@ -101,6 +102,7 @@ include 'includes/header.php';
     </div>
   </form>
   <?php endif; ?>
+  <?php $va = $r; include 'includes/vacancy_actions.php'; ?>
 </section>
 <?php endforeach; ?>
 <?php include 'includes/footer.php'; ?>

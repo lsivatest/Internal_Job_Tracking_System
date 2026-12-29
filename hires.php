@@ -7,11 +7,11 @@ $year = (int)($_GET['year'] ?? 0);
 $dept = (int)($_GET['dept'] ?? 0);
 if ($u['role'] === 'manager') { $dept = (int)$u['department_id']; }
 
-$sql = "SELECT a.id, u.full_name, ud.name AS from_dept, v.title, vd.name AS to_dept, hd.decided_at, dec.full_name AS decided_by
+$sql = "SELECT a.id, u.full_name, ud.name AS from_dept, v.title, vd.name AS to_dept, hd.decided_at, decider.full_name AS decided_by
         FROM applications a JOIN users u ON u.id = a.user_id JOIN departments ud ON ud.id = u.department_id
         JOIN vacancies v ON v.id = a.vacancy_id JOIN departments vd ON vd.id = v.department_id
         LEFT JOIN hiring_decisions hd ON hd.id = (SELECT MAX(h2.id) FROM hiring_decisions h2 WHERE h2.application_id = a.id)
-        LEFT JOIN users dec ON dec.id = hd.decided_by
+        LEFT JOIN users decider ON decider.id = hd.decided_by
         WHERE a.status = 'Selected'";
 $p = [];
 if ($dept > 0) { $sql .= " AND v.department_id = ?"; $p[] = $dept; }
@@ -24,7 +24,7 @@ if (is_hr() && ($_GET['export'] ?? '') === 'csv') {
     header('Content-Disposition: attachment; filename="hiring_records_' . date('Ymd') . '.csv"');
     $out = fopen('php://output', 'w');
     fputcsv($out, ['Employee', 'Previous department', 'Job title', 'Hiring department', 'Decision date', 'Decided by']);
-    foreach ($rows as $r) { fputcsv($out, [$r['full_name'], $r['from_dept'], $r['title'], $r['to_dept'], $r['decided_at'], $r['decided_by']]); }
+    foreach ($rows as $r) { fputcsv($out, [ltrim($r['full_name'], "=+-@\t\r"), $r['from_dept'], $r['title'], $r['to_dept'], $r['decided_at'], $r['decided_by']]); }
     fclose($out);
     exit;
 }

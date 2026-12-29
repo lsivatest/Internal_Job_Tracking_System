@@ -14,6 +14,8 @@ if (is_hr()) {
     $nav[] = ['applications.php', 'Applications', 'file'];
     $nav[] = ['hires.php', 'Hiring records', 'users'];
     $nav[] = ['reports.php', 'Reports', 'chart'];
+    $nav[] = ['report_summary.php', 'Report summary', 'list'];
+    $nav[] = ['announce.php', 'Announcements', 'bell'];
 }
 if ($u['role'] === 'admin') {
     $nav[] = ['users.php', 'Users', 'users'];

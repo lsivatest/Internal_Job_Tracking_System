@@ -1,0 +1,66 @@
+Demo logins (password Password@123)
+
+Administrator: c
+HR Officer: hr@ijts.local
+Department Head: head.ict@ijts.local
+Employee: employee@ijts.local
+
+
+Vacancy requests: department heads submit a request. HR approves it or returns it with a comment, and the head can edit and resend. HR then publishes the vacancy and closes it later.
+Applications: employees browse open vacancies, apply with an optional CV (PDF/DOC/DOCX up to 2 MB) and follow their status. Only HR can download CVs.
+Interview stages and decisions: HR records Screening, First Interview and Final Interview with date, panel, marks and comments. HR also sets the status and the final decision (Selected, Rejected or On Hold) with a reason. A vacancy closes automatically once all its positions are filled.
+Tracking: every application keeps a status history, and people get in-system notifications when something changes.
+Search and reports: you can filter by department, status, job and date. The reports page shows vacancies per department, who got which job, and average days to hire. It also exports to CSV (opens in Excel) and prints to PDF.
+Admin: the administrator adds users, sets roles, activates or deactivates accounts and views the audit log.
+Security: passwords are stored as bcrypt hashes, and database queries are parameterised. Forms carry a request token and every page checks the user’s role.
+
+Differences from your proposal
+
+The proposal lists React, JWT and Node references, but this version is plain PHP with sessions, so it runs on XAMPP with no build step. Update your technology section to match.
+It has no email notifications; notifications appear inside the system only.
+I kept the interface and code compact. If you want more, such as PDF reports, department-wise dashboards with charts, or edit pages for employees’ profiles, tell me which and I’ll add them.
+
+Files are in ijts.zip:
+
+IJTS_Website_Project/
+├── pasword.txt
+└── ijts/
+    ├── index.php
+    ├── login.php
+    ├── logout.php
+    ├── dashboard.php
+    ├── my_requests.php
+    ├── request_new.php
+    ├── hr_requests.php
+    ├── vacancies.php
+    ├── vacancy_view.php
+    ├── applications.php
+    ├── application_view.php
+    ├── my_applications.php
+    ├── hires.php
+    ├── reports.php
+    ├── notifications.php
+    ├── users.php
+    ├── audit.php
+    ├── download.php
+    ├── README.md
+    ├── assets/
+    │   ├── css/
+    │   │   └── style.css
+    │   └── js/
+    │       └── app.js
+    ├── config/
+    │   └── config.php
+    ├── database/
+    │   └── schema.sql
+    ├── design/
+    │   ├── DESIGN_GUIDE.md
+    │   └── style-guide.html
+    ├── includes/
+    │   ├── db.php
+    │   ├── footer.php
+    │   ├── functions.php
+    │   └── header.php
+    └── uploads/
+        ├── .gitkeep
+        └── .htaccess

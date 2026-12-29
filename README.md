@@ -12,6 +12,19 @@ PHP 7.4 or later (8.x recommended) with PDO MySQL and mbstring, MySQL 5.7+ or Ma
 4. If your MySQL user or password is not the XAMPP default (`root` and empty), edit `config/config.php`.
 5. Open `http://localhost/ijts/` and sign in.
 
+## New: sign-up, email, report summary
+- **Existing database:** import `database/upgrade.sql` once. Fresh install: `schema.sql` only.
+- **Email:** in `config/mail.php` set your Gmail address and App password (Google Account > Security > 2-Step Verification > App passwords), then `MAIL_ENABLED` to `true`.
+- Add each user's personal email on the Users page. `.local` demo addresses are skipped.
+- **Sign-up:** new accounts are employees and need approval (Users page > Activate).
+- **Fixed:** Hiring records / CSV export SQL error (`dec` is a reserved word).
+
+## Delete and edit
+- **Delete user** (administrator, Users page): users with no history are removed. Users with history are removed from the list and cannot sign in, but their name stays on past records.
+- **Delete vacancy** (HR or administrator): also deletes its applications, interviews, hiring records and CVs.
+- **Edit vacancy** (HR or administrator): for approved and published vacancies; applicants are notified.
+- No database changes are needed.
+
 ## Demo accounts (password for all: `Pass@123`)
 | Role | Email |
 |---|---|
@@ -55,4 +68,4 @@ Prepared statements (PDO) everywhere, password hashing (`password_hash`), sessio
 ## Notes
 - Fonts load from Google Fonts; without internet the system fonts are used instead.
 - For a live server, use HTTPS, create a MySQL user with limited rights instead of `root`, and turn off PHP error display.
-- Not included (out of project scope): email sending, payroll, external applicants.
+- Not included (out of project scope): payroll, external applicants.

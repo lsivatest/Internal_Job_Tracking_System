@@ -5,7 +5,7 @@ CREATE DATABASE IF NOT EXISTS ijts_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unic
 USE ijts_db;
 
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS notifications, audit_log, hiring_decisions, interviews, applications, vacancies, users, departments;
+DROP TABLE IF EXISTS email_log, notifications, audit_log, hiring_decisions, interviews, applications, vacancies, users, departments;
 SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE departments (
@@ -162,3 +162,17 @@ INSERT INTO audit_log (user_id, action, details) VALUES
  (3,'Vacancy request','Created request: Senior Network Engineer'),
  (2,'Vacancy published','Published: Senior Network Engineer'),
  (2,'Hiring decision','Selected Sanjay Mohan for Digital Marketing Executive');
+
+-- Sign-up and email support
+ALTER TABLE users ADD personal_email VARCHAR(120) NULL AFTER email,
+  MODIFY status ENUM('Active','Inactive','Pending') NOT NULL DEFAULT 'Active';
+CREATE TABLE email_log (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  recipient VARCHAR(120) NOT NULL,
+  body TEXT NOT NULL,
+  status VARCHAR(10) NOT NULL,
+  error VARCHAR(255) NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+) ENGINE=InnoDB;

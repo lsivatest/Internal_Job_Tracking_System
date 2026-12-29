@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/mailer.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
@@ -81,6 +82,10 @@ function log_action($action, $details = '', $userId = null) {
 }
 function notify($userId, $message, $link = null) {
     q_run("INSERT INTO notifications (user_id, message, link) VALUES (?, ?, ?)", [$userId, $message, $link]);
+    queue_email($userId, $message, $link);
+}
+function notify_all($message, $link = null) {
+    foreach (q_all("SELECT id FROM users WHERE status = 'Active'") as $r) { notify($r['id'], $message, $link); }
 }
 function notify_hr($message, $link = null) {
     foreach (q_all("SELECT id FROM users WHERE role IN ('hr','admin') AND status = 'Active'") as $r) {
